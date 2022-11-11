@@ -14,7 +14,7 @@ This file includes all the functions in the Input section.
 
 Returns the current X and Y position of the mouse, in screen coordinates. The value (0, 0) will be returned when the mouse is in the top left corner of the winodw, and (window_width, window_height) will be returned when the mouse is in the bottom right corner. Values are not capped at the edge of the window. 
 
-The function [DGL_Camera_ScreenCoordToWorld](Camera.md/#dgl_camera_screencoordtoworld) can be used to translate this screen position into world coordinates.
+The function [DGL_Camera_ScreenCoordToWorld](Camera/#dgl_camera_screencoordtoworld) can be used to translate this screen position into world coordinates.
 
 ### Function
 
@@ -28,7 +28,7 @@ DGL_Vec2 DGL_Input_GetMousePosition(void)
 
 #### Return
 
-- [DGL_Vec2](Types.md/#dgl_vec2) - This will contain the current X and Y position of the mouse cursor.
+- [DGL_Vec2](Types/#dgl_vec2) - This will contain the current X and Y position of the mouse cursor.
 
 ### Example
 
@@ -39,7 +39,7 @@ DGL_Vec2 mouseWorld = DGL_Camera_ScreenCoordToWorld(&mouseScreen);
 
 ### Related
 
-- [DGL_Camera_ScreenCoordToWorld](Camera.md/#dgl_camera_screencoordtoworld)
+- [DGL_Camera_ScreenCoordToWorld](Camera/#dgl_camera_screencoordtoworld)
 
 ## DGL_Input_GetMousePositionDelta
 
@@ -57,7 +57,7 @@ DGL_Vec2 DGL_Input_GetMousePositionDelta(void)
 
 #### Return
 
-- [DGL_Vec2](Types.md/#dgl_vec2) - This will contain the difference between the mouse's position last frame and its current position.
+- [DGL_Vec2](Types/#dgl_vec2) - This will contain the difference between the mouse's position last frame and its current position.
 
 ### Example
 

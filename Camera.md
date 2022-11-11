@@ -25,7 +25,7 @@ DGL_Vec2 DGL_Camera_GetPosition(void)
 
 #### Return
 
-- [DGL_Vec2](Types.md/#dgl_vec2) - This will contain the X and Y world coordinates of the camera.
+- [DGL_Vec2](Types/#dgl_vec2) - This will contain the X and Y world coordinates of the camera.
 
 ### Example
 
@@ -41,7 +41,7 @@ if (DGL_Input_KeyDown('W'))
 ### Related
 
 - [DGL_Camera_SetPosition](#dgl_camera_setposition)
-- [DGL_Vec2](Types.md/#dgl_vec2)
+- [DGL_Vec2](Types/#dgl_vec2)
 
 ## DGL_Camera_GetZoom
 
@@ -88,11 +88,11 @@ DGL_Vec2 DGL_Camera_ScreenCoordToWorld(const DGL_Vec2* position)
 
 #### Parameters
 
-- position (const [DGL_Vec2](Types.md/#dgl_vec2)*) - The address of a [DGL_Vec2](Types.md/#dgl_vec2) variable containing the screen coordinates that will be translated into world coordinates.
+- position (const [DGL_Vec2](Types/#dgl_vec2)*) - The address of a [DGL_Vec2](Types/#dgl_vec2) variable containing the screen coordinates that will be translated into world coordinates.
 
 #### Return
 
-- [DGL_Vec2](Types.md/#dgl_vec2) - This will contain the equivalent world coordinates.
+- [DGL_Vec2](Types/#dgl_vec2) - This will contain the equivalent world coordinates.
 
 ### Example
 
@@ -103,8 +103,8 @@ DGL_Vec2 mouseWorld = DGL_Camera_ScreenCoordToWorld(&mouseScreen);
 
 ### Related
 
-- [DGL_Input_GetMousePosition](Input.md/#dgl_input_getmouseposition)
-- [DGL_Vec2](Types.md/#dgl_vec2)
+- [DGL_Input_GetMousePosition](Input/#dgl_input_getmouseposition)
+- [DGL_Vec2](Types/#dgl_vec2)
 
 ## DGL_Camera_SetPosition
 
@@ -118,7 +118,7 @@ void DGL_Camera_SetPosition(const DGL_Vec2* position)
 
 #### Parameters
 
-- position (const [DGL_Vec2](Types.md/#dgl_vec2)*) - The address of a [DGL_Vec2](Types.md/#dgl_vec2) variable containing the world position to move the camera to.
+- position (const [DGL_Vec2](Types/#dgl_vec2)*) - The address of a [DGL_Vec2](Types/#dgl_vec2) variable containing the world position to move the camera to.
 
 #### Return
 
@@ -138,7 +138,7 @@ if (DGL_Input_KeyDown('W'))
 ### Related
 
 - [DGL_Camera_GetPosition](#dgl_camera_getposition)
-- [DGL_Vec2](Types.md/#dgl_vec2)
+- [DGL_Vec2](Types/#dgl_vec2)
 
 ## DGL_Camera_SetZoom
 

@@ -321,7 +321,7 @@ HWND DGL_System_Init(const DGL_SysInitInfo* sysInitInfo)
 
 #### Parameters
 
-- sysInitInfo (const DGL_SysInitInfo*) - The address of a [DGL_SysInitInfo](Types.md/#dgl_sysinitinfo) struct with the settings to use when initializing the DGL.
+- sysInitInfo (const DGL_SysInitInfo*) - The address of a [DGL_SysInitInfo](Types/#dgl_sysinitinfo) struct with the settings to use when initializing the DGL.
 
 #### Return
 
@@ -340,7 +340,7 @@ if (windowHandle == NULL)
 
 ### Related
 
-- [DGL_SysInitInfo](Types.md/#dgl_sysinitinfo)
+- [DGL_SysInitInfo](Types/#dgl_sysinitinfo)
 
 ## DGL_System_Reset
 

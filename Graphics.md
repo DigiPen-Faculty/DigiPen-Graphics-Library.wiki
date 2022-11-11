@@ -41,15 +41,15 @@ void DGL_Graphics_AddTriangle(
 
 #### Parameters
 
-- position1 (const [DGL_Vec2](Types.md/#dgl_vec2)*) - The position of the first vertex.
-- color1 (const [DGL_Color](Types.md/#dgl_color)*) - The color of the first vertex.
-- textureOffset1 (const [DGL_Vec2](Types.md/#dgl_vec2)*) - The texture coordinate of the first vertex.
-- position2 (const [DGL_Vec2](Types.md/#dgl_vec2)*) - The position of the second vertex.
-- color2 (const [DGL_Color](Types.md/#dgl_color)*) - The color of the second vertex.
-- textureOffset2 (const [DGL_Vec2](Types.md/#dgl_vec2)*) - The texture coordinate of the second vertex.
-- position3 (const [DGL_Vec2](Types.md/#dgl_vec2)*) - The position of the third vertex.
-- color3 (const [DGL_Color](Types.md/#dgl_color)*) - The color of the third vertex.
-- textureOffset3 (const [DGL_Vec2](Types.md/#dgl_vec2)*) - The texture coordinate of the third vertex.
+- position1 (const [DGL_Vec2](Types/#dgl_vec2)*) - The position of the first vertex.
+- color1 (const [DGL_Color](Types/#dgl_color)*) - The color of the first vertex.
+- textureOffset1 (const [DGL_Vec2](Types/#dgl_vec2)*) - The texture coordinate of the first vertex.
+- position2 (const [DGL_Vec2](Types/#dgl_vec2)*) - The position of the second vertex.
+- color2 (const [DGL_Color](Types/#dgl_color)*) - The color of the second vertex.
+- textureOffset2 (const [DGL_Vec2](Types/#dgl_vec2)*) - The texture coordinate of the second vertex.
+- position3 (const [DGL_Vec2](Types/#dgl_vec2)*) - The position of the third vertex.
+- color3 (const [DGL_Color](Types/#dgl_color)*) - The color of the third vertex.
+- textureOffset3 (const [DGL_Vec2](Types/#dgl_vec2)*) - The texture coordinate of the third vertex.
 
 ### Return
 
@@ -78,8 +78,8 @@ DGL_Mesh* mesh = DGL_Graphics_EndMesh();
 - [DGL_Graphics_StartMesh](#dgl_graphics_startmesh)
 - [DGL_Graphics_EndMesh](#dgl_graphics_endmesh)
 - [DGL_Graphics_AddVertex](#dgl_graphics_addvertex)
-- [DGL_Vec2](Types.md/#dgl_vec2)
-- [DGL_Color](Types.md/#dgl_color)
+- [DGL_Vec2](Types/#dgl_vec2)
+- [DGL_Color](Types/#dgl_color)
 
 ## DGL_Graphics_AddVertex
 
@@ -93,9 +93,9 @@ void DGL_Graphics_AddVertex(const DGL_Vec2* position, const DGL_Color* color, co
 
 #### Parameters
 
-- position (const [DGL_Vec2](Types.md/#dgl_vec2)*) - The position of the vertex.
-- color (const [DGL_Color](Types.md/#dgl_color)*) - The color of the vertex.
-- textureOffset (const [DGL_Vec2](Types.md/#dgl_vec2)*) - The texture coordinate of the vertex.
+- position (const [DGL_Vec2](Types/#dgl_vec2)*) - The position of the vertex.
+- color (const [DGL_Color](Types/#dgl_color)*) - The color of the vertex.
+- textureOffset (const [DGL_Vec2](Types/#dgl_vec2)*) - The texture coordinate of the vertex.
 
 #### Return
 
@@ -128,8 +128,8 @@ DGL_Mesh* mesh = DGL_Graphics_EndMesh();
 - [DGL_Graphics_EndMesh](#dgl_graphics_endmesh)
 - [DGL_Graphics_EndMeshIndexed](#dgl_graphics_endmeshindexed)
 - [DGL_Graphics_AddTriangle](#dgl_graphics_addtriangle)
-- [DGL_Vec2](Types.md/#dgl_vec2)
-- [DGL_Color](Types.md/#dgl_color)
+- [DGL_Vec2](Types/#dgl_vec2)
+- [DGL_Color](Types/#dgl_color)
 
 ## DGL_Graphics_DrawMesh
 
@@ -143,8 +143,8 @@ void DGL_Graphics_DrawMesh(const DGL_Mesh* mesh, DGL_DrawMode mode)
 
 #### Parameters
 
-- mesh (const [DGL_Mesh](Types.md/#dgl_mesh)*) - The mesh to use for drawing.
-- mode ([DGL_DrawMode](Types.md/#dgl_drawmode)) - The drawing mode to use.
+- mesh (const [DGL_Mesh](Types/#dgl_mesh)*) - The mesh to use for drawing.
+- mode ([DGL_DrawMode](Types/#dgl_drawmode)) - The drawing mode to use.
 
 #### Return
 
@@ -158,8 +158,8 @@ DGL_Graphics_DrawMesh(square, DGL_DM_TRIANGLELIST);
 
 ### Related
 
-- [DGL_Mesh](Types.md/#dgl_mesh)
-- [DGL_DrawMode](Types.md/#dgl_drawmode)
+- [DGL_Mesh](Types/#dgl_mesh)
+- [DGL_DrawMode](Types/#dgl_drawmode)
 
 ## DGL_Graphics_EndMesh
 
@@ -177,7 +177,7 @@ DGL_Mesh* DGL_Graphics_EndMesh(void)
 
 #### Return
 
-- [DGL_Mesh](Types.md/#dgl_mesh)* - The pointer to the new mesh. If unsuccessful, the pointer will be NULL.
+- [DGL_Mesh](Types/#dgl_mesh)* - The pointer to the new mesh. If unsuccessful, the pointer will be NULL.
 
 ### Example
 
@@ -191,7 +191,7 @@ DGL_Mesh* mesh = DGL_Graphics_EndMesh();
 - [DGL_Graphics_StartMesh](#dgl_graphics_startmesh)
 - [DGL_Graphics_AddVertex](#dgl_graphics_addvertex)
 - [DGL_Graphics_AddTriangle](#dgl_graphics_addtriangle)
-- [DGL_Mesh](Types.md/#dgl_mesh)
+- [DGL_Mesh](Types/#dgl_mesh)
 
 ## DGL_Graphics_EndMeshIndexed
 
@@ -210,7 +210,7 @@ DGL_Mesh* DGL_Graphics_EndMeshIndexed(unsigned* indices, unsigned indexCount)
 
 #### Return
 
-- [DGL_Mesh](Types.md/#dgl_mesh)* - The pointer to the new mesh. If unsuccessful, the pointer will be NULL.
+- [DGL_Mesh](Types/#dgl_mesh)* - The pointer to the new mesh. If unsuccessful, the pointer will be NULL.
 
 ### Example
 
@@ -244,7 +244,7 @@ DGL_Mesh* square = DGL_Graphics_EndMeshIndexed(indices, 6);
 - [DGL_Graphics_StartMesh](#dgl_graphics_startmesh)
 - [DGL_Graphics_AddVertex](#dgl_graphics_addvertex)
 - [DGL_Graphics_AddTriangle](#dgl_graphics_addtriangle)
-- [DGL_Mesh](Types.md/#dgl_mesh)
+- [DGL_Mesh](Types/#dgl_mesh)
 
 ## DGL_Graphics_FinishDrawing
 
@@ -290,7 +290,7 @@ void DGL_Graphics_FreeMesh(DGL_Mesh** mesh)
 
 #### Parameters
 
-- mesh ([DGL_Mesh](Types.md/#dgl_mesh)**) - The address of the mesh pointer to be freed.
+- mesh ([DGL_Mesh](Types/#dgl_mesh)**) - The address of the mesh pointer to be freed.
 
 #### Return
 
@@ -304,7 +304,7 @@ DGL_Graphics_FreeMesh(&mesh);
 
 ### Related
 
-- [DGL_Mesh](Types.md/#dgl_mesh)
+- [DGL_Mesh](Types/#dgl_mesh)
 
 ## DGL_Graphics_FreeTexture
 
@@ -318,7 +318,7 @@ void DGL_Graphics_FreeTexture(DGL_Texture** texture)
 
 #### Parameters
 
-- texture ([DGL_Texture](Types.md/#dgl_texture)**) - The address of the texture pointer to be freed.
+- texture ([DGL_Texture](Types/#dgl_texture)**) - The address of the texture pointer to be freed.
 
 #### Return
 
@@ -332,7 +332,7 @@ DGL_Graphics_FreeTexture(&texture);
 
 ### Related
 
-- [DGL_Texture](Types.md/#dgl_texture)
+- [DGL_Texture](Types/#dgl_texture)
 
 ## DGL_Graphics_LoadTexture
 
@@ -350,7 +350,7 @@ DGL_Texture* DGL_Graphics_LoadTexture(const char* fileName)
 
 #### Return
 
-- [DGL_Texture](Types.md/#dgl_texture)* - A pointer to the new texture. If unsuccessful, this will be NULL.
+- [DGL_Texture](Types/#dgl_texture)* - A pointer to the new texture. If unsuccessful, this will be NULL.
 
 ### Example
 
@@ -360,7 +360,7 @@ DGL_Texture* texture = DGL_Graphics_LoadTexture("./Assets/DigiPen_WHITE.png");
 
 ### Related
 
-- [DGL_Texture](Types.md/#dgl_texture)
+- [DGL_Texture](Types/#dgl_texture)
 - [DGL_Graphics_FreeTexture](#dgl_graphics_freetexture)
 
 ## DGL_Graphics_LoadTextureFromMemory
@@ -381,7 +381,7 @@ DGL_Texture* DGL_Graphics_LoadTextureFromMemory(unsigned char* data, int width, 
 
 #### Return
 
-- [DGL_Texture](Types.md/#dgl_texture)* - A pointer to the new texture. If unsuccessful, this will be NULL.
+- [DGL_Texture](Types/#dgl_texture)* - A pointer to the new texture. If unsuccessful, this will be NULL.
 
 ## Example
 
@@ -398,7 +398,7 @@ DGL_Texture* texture = DGL_Graphics_LoadTextureFromMemory(colors, 2, 2);
 
 ### Related
 
-- [DGL_Texture](Types.md/#dgl_texture)
+- [DGL_Texture](Types/#dgl_texture)
 - [DGL_Graphics_FreeTexture](#dgl_graphics_freetexture)
 
 ## DGL_Graphics_SetBackgroundColor
@@ -413,7 +413,7 @@ void DGL_Graphics_SetBackgroundColor(const DGL_Color* color)
 
 #### Parameters
 
-- color (const [DGL_Color](Types.md/#dgl_color)*) - Address of a [DGL_Color](Types.md/#dgl_color) variable containing the color to set the background to.
+- color (const [DGL_Color](Types/#dgl_color)*) - Address of a [DGL_Color](Types/#dgl_color) variable containing the color to set the background to.
 
 #### Return
 
@@ -428,7 +428,7 @@ DGL_Graphics_SetBackgroundColor(&color);
 
 ### Related
 
-- [DGL_Color](Types.md/#dgl_color)
+- [DGL_Color](Types/#dgl_color)
 
 ## DGL_Graphics_SetBlendMode
 
@@ -442,7 +442,7 @@ void DGL_Graphics_SetBlendMode(DGL_BlendMode mode)
 
 #### Parameters
 
-- mode ([DGL_BlendMode](Types.md/#dgl_blendmode)) - The blend mode to use.
+- mode ([DGL_BlendMode](Types/#dgl_blendmode)) - The blend mode to use.
 
 #### Return
 
@@ -456,7 +456,7 @@ DGL_Graphics_SetBlendMode(DGL_BM_BLEND);
 
 ### Related
 
-- [DGL_BlendMode](Types.md/#dgl_blendmode)
+- [DGL_BlendMode](Types/#dgl_blendmode)
 
 ## DGL_Graphics_SetCB_Alpha
 
@@ -498,7 +498,7 @@ void DGL_Graphics_SetCB_TextureOffset(const DGL_Vec2* textureOffset)
 
 #### Parameters
 
-- textureOffset (const [DGL_Vec2](Types.md/#dgl_vec2)*) - A pointer to a [DGL_Vec2](Types.md/#dgl_vec2) variable containing the texture offset coordinates to use.
+- textureOffset (const [DGL_Vec2](Types/#dgl_vec2)*) - A pointer to a [DGL_Vec2](Types/#dgl_vec2) variable containing the texture offset coordinates to use.
 
 #### Return
 
@@ -513,7 +513,7 @@ DGL_Graphics_SetCB_TextureOffset(&texOffset);
 
 ### Related
 
-- [DGL_Vec2](Types.md/#dgl_vec2)
+- [DGL_Vec2](Types/#dgl_vec2)
 
 ## DGL_Graphics_SetCB_TintColor
 
@@ -527,7 +527,7 @@ void DGL_Graphics_SetCB_TintColor(const DGL_Color* color)
 
 #### Parameters
 
-- color (const [DGL_Color](Types.md/#dgl_color)*) - Address of a [DGL_Color](Types.md/#dgl_color) variable containing the color to set the tint to.
+- color (const [DGL_Color](Types/#dgl_color)*) - Address of a [DGL_Color](Types/#dgl_color) variable containing the color to set the tint to.
 
 #### Return
 
@@ -542,7 +542,7 @@ DGL_Graphics_SetCB_TintColor(&color);
 
 ### Related
 
-- [DGL_Color](Types.md/#dgl_color)
+- [DGL_Color](Types/#dgl_color)
 
 ## DGL_Graphics_SetCB_TransformData
 
@@ -556,8 +556,8 @@ void DGL_Graphics_SetCB_TransformData(const DGL_Vec2* position, const DGL_Vec2* 
 
 #### Parameters
 
-- position (const [DGL_Vec2](Types.md/#dgl_vec2)*) - The address of a [DGL_Vec2](Types.md/#dgl_vec2) variable containing the world position.
-- scale (const [DGL_Vec2](Types.md/#dgl_vec2)*) - The address of a [DGL_Vec2](Types.md/#dgl_vec2) variable containing the scale in the X and Y directions.
+- position (const [DGL_Vec2](Types/#dgl_vec2)*) - The address of a [DGL_Vec2](Types/#dgl_vec2) variable containing the world position.
+- scale (const [DGL_Vec2](Types/#dgl_vec2)*) - The address of a [DGL_Vec2](Types/#dgl_vec2) variable containing the scale in the X and Y directions.
 - rotationRadians (float) - The rotation, in radians.
 
 #### Return
@@ -575,7 +575,7 @@ DGL_Graphics_SetCB_TransformData(&position, &scale, rotationDegrees * PI / 180.0
 
 ### Related
 
-- [DGL_Vec2](Types.md/#dgl_vec2)
+- [DGL_Vec2](Types/#dgl_vec2)
 
 ## DGL_Graphics_SetCB_TransformMatrix
 
@@ -589,7 +589,7 @@ void DGL_Graphics_SetCB_TransformMatrix(const DGL_Mat4* transformationMatrix)
 
 #### Parameters
 
-- transformationMatrix (const [DGL_Mat4](Types.md/#dgl_mat4)*) - A pointer to a [DGL_Mat4](Types.md/#dgl_mat4) variable which contains the transformation matrix to use.
+- transformationMatrix (const [DGL_Mat4](Types/#dgl_mat4)*) - A pointer to a [DGL_Mat4](Types/#dgl_mat4) variable which contains the transformation matrix to use.
 
 #### Return
 
@@ -603,7 +603,7 @@ DGL_Graphics_SetCB_TransformMatrix(&matrix);
 
 ### Related
 
-- [DGL_Mat4](Types.md/#dgl_mat4)
+- [DGL_Mat4](Types/#dgl_mat4)
 
 ## DGL_Graphics_SetShaderMode
 
@@ -617,7 +617,7 @@ void DGL_Graphics_SetShaderMode(DGL_ShaderMode mode)
 
 #### Parameters
 
-- mode ([DGL_ShaderMode](Types.md/#dgl_shadermode)) - The shader mode to use when drawing a mesh.
+- mode ([DGL_ShaderMode](Types/#dgl_shadermode)) - The shader mode to use when drawing a mesh.
 
 #### Return
 
@@ -638,7 +638,7 @@ DGL_Graphics_DrawMesh(square, DGL_DM_TRIANGLELIST);
 
 ### Related
 
-- [DGL_ShaderMode](Types.md/#dgl_shadermode)
+- [DGL_ShaderMode](Types/#dgl_shadermode)
 
 ## DGL_Graphics_SetTexture
 
@@ -652,7 +652,7 @@ void DGL_Graphics_SetTexture(const DGL_Texture* texture)
 
 #### Parameters
 
-- texture ([DGL_Texture](Types.md/#dgl_texture)) - The texture to use when drawing a mesh.
+- texture ([DGL_Texture](Types/#dgl_texture)) - The texture to use when drawing a mesh.
 
 #### Return
 
@@ -667,7 +667,7 @@ DGL_Graphics_SetTexture(texture);
 
 ### Related
 
-- [DGL_Texture](Types.md/#dgl_texture)
+- [DGL_Texture](Types/#dgl_texture)
 - [DGL_Graphics_LoadTexture](#dgl_graphics_loadtexture)
 
 ## DGL_Graphics_SetTextureSamplerData
@@ -682,8 +682,8 @@ void DGL_Graphics_SetTextureSamplerData(DGL_TextureSampleMode sampleMode, DGL_Te
 
 #### Parameters
 
-- sampleMode ([DGL_TextureSampleMode](Types.md/#dgl_texturesamplemode)) - The texture sample mode to use.
-- addressMode ([DGL_TextureAddressMode](Types.md/#dgl_textureaddressmode)) - The texture address mode to use.
+- sampleMode ([DGL_TextureSampleMode](Types/#dgl_texturesamplemode)) - The texture sample mode to use.
+- addressMode ([DGL_TextureAddressMode](Types/#dgl_textureaddressmode)) - The texture address mode to use.
 
 #### Return
 
@@ -697,8 +697,8 @@ DGL_Graphics_SetTextureSamplerData(DGL_TSM_LINEAR, DGL_AM_WRAP);
 
 ### Related
 
-- [DGL_TextureSampleMode](Types.md/#dgl_texturesamplemode)
-- [DGL_TextureAddressMode](Types.md/#dgl_textureaddressmode)
+- [DGL_TextureSampleMode](Types/#dgl_texturesamplemode)
+- [DGL_TextureAddressMode](Types/#dgl_textureaddressmode)
 
 ## DGL_Graphics_StartDrawing
 

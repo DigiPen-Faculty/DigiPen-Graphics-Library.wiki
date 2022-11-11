@@ -27,7 +27,7 @@ These values are used to specify the type of blending used when drawing overlapp
 
 ### Related
 
-- [DGL_Graphics_SetBlendMode](Graphics.md/#dgl_graphics_setblendmode)
+- [DGL_Graphics_SetBlendMode](Graphics/#dgl_graphics_setblendmode)
 
 ## DGL_Color
 
@@ -42,9 +42,9 @@ This struct is used to pass color data to functions. Color values should be betw
 
 ### Related
 
-- [DGL_Graphics_SetBackgroundColor](Graphics.md/#dgl_graphics_setbackgroundcolor)
-- [DGL_Graphics_SetCB_TintColor](Graphics.md/#dgl_graphics_setcb_tintcolor)
-- [DGL_Graphics_AddVertex](Graphics.md/#dgl_graphics_addvertex)
+- [DGL_Graphics_SetBackgroundColor](Graphics/#dgl_graphics_setbackgroundcolor)
+- [DGL_Graphics_SetCB_TintColor](Graphics/#dgl_graphics_setcb_tintcolor)
+- [DGL_Graphics_AddVertex](Graphics/#dgl_graphics_addvertex)
 
 ## DGL_DrawMode
 
@@ -60,7 +60,7 @@ These values are used to specify the draw mode to use when interpreting a mesh's
 
 ### Related
 
-- [DGL_Graphics_DrawMesh](Graphics.md/#dgl_graphics_drawmesh)
+- [DGL_Graphics_DrawMesh](Graphics/#dgl_graphics_drawmesh)
 
 ## DGL_Mat4
 
@@ -72,7 +72,7 @@ This struct is used to pass matrix data to functions.
 
 ### Related
 
-- [DGL_Graphics_SetCB_TransformMatrix](Graphics.md/#dgl_graphics_setcb_transformmatrix)
+- [DGL_Graphics_SetCB_TransformMatrix](Graphics/#dgl_graphics_setcb_transformmatrix)
 
 ## DGL_Mesh
 
@@ -80,9 +80,9 @@ This is the type used for mesh data. You will only be working with pointers to t
 
 ### Related
 
-- [DGL_Graphics_EndMesh](Graphics.md/#dgl_graphics_endmesh)
-- [DGL_Graphics_FreeMesh](Graphics.md/#dgl_graphics_freemesh)
-- [DGL_Graphics_DrawMesh](Graphics.md/#dgl_graphics_drawmesh)
+- [DGL_Graphics_EndMesh](Graphics/#dgl_graphics_endmesh)
+- [DGL_Graphics_FreeMesh](Graphics/#dgl_graphics_freemesh)
+- [DGL_Graphics_DrawMesh](Graphics/#dgl_graphics_drawmesh)
 
 ## DGL_ShaderMode
 
@@ -95,7 +95,7 @@ These values are used to specify which pixel shader to use when drawing.
 
 ### Related
 
-- [DGL_Graphics_SetShaderMode](Graphics.md/#dgl_graphics_setshadermode)
+- [DGL_Graphics_SetShaderMode](Graphics/#dgl_graphics_setshadermode)
 
 ## DGL_SysInitInfo
 
@@ -117,7 +117,7 @@ This struct is used to tell DGL information it needs to create the window. It is
 
 ### Related
 
-- [DGL_System_Init](System.md/#dgl_system_init)
+- [DGL_System_Init](System/#dgl_system_init)
 
 ## DGL_Texture
 
@@ -125,9 +125,9 @@ This is the type used for texture data. You will only be working with pointers t
 
 ### Related
 
-- [DGL_Graphics_LoadTexture](Graphics.md/#dgl_graphics_loadtexture)
-- [DGL_Graphics_FreeTexture](Graphics.md/#dgl_graphics_freetexture)
-- [DGL_Graphics_SetTexture](Graphics.md/#dgl_graphics_settexture)
+- [DGL_Graphics_LoadTexture](Graphics/#dgl_graphics_loadtexture)
+- [DGL_Graphics_FreeTexture](Graphics/#dgl_graphics_freetexture)
+- [DGL_Graphics_SetTexture](Graphics/#dgl_graphics_settexture)
 
 ## DGL_TextureAddressMode
 
@@ -142,7 +142,7 @@ These values are used to specify the behavior when a texture is sampled outside 
 
 ### Related
 
-- [DGL_Graphics_SetTextureSamplerData](Graphics.md/#dgl_graphics_settexturesamplerdata)
+- [DGL_Graphics_SetTextureSamplerData](Graphics/#dgl_graphics_settexturesamplerdata)
 
 ## DGL_TextureSampleMode
 
@@ -155,7 +155,7 @@ These values are used to specify the type of sampling to use when drawing textur
 
 ### Related
 
-- [DGL_Graphics_SetTextureSamplerData](Graphics.md/#dgl_graphics_settexturesamplerdata)
+- [DGL_Graphics_SetTextureSamplerData](Graphics/#dgl_graphics_settexturesamplerdata)
 
 ## DGL_Vec2
 

@@ -25,7 +25,7 @@ DGL_Vec2 DGL_Window_GetMonitorSize(void)
 
 #### Return
 
-- [DGL_Vec2](Types.md/#dgl_vec2) - This will contain the width of the user's monitor in the X value and the height in the Y value.
+- [DGL_Vec2](Types/#dgl_vec2) - This will contain the width of the user's monitor in the X value and the height in the Y value.
 
 ### Example
 
@@ -54,7 +54,7 @@ DGL_Vec2 DGL_Window_GetSize(void)
 
 #### Return
 
-- [DGL_Vec2](Types.md/#dgl_vec2) - This will contain the width of the window in the X value and the height in the Y value.
+- [DGL_Vec2](Types/#dgl_vec2) - This will contain the width of the window in the X value and the height in the Y value.
 
 ### Example
 
