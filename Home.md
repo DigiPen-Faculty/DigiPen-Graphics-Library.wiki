@@ -15,4 +15,4 @@ If you have documentation requests or suggestions, or if you find any errors, fe
 ## How-To Instructions
 
 - [Introduction to Using the DGL](DGL-Basics)
-- [Creating a New Visual Studio Project](New-Visual-Studio-Project)
+- [Creating a New Visual Studio Project](Visual-Studio-Projects)
