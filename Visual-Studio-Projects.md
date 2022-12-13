@@ -4,6 +4,11 @@ These instructions will cover creating a Visual Studio 2022 project using C and 
 
 This is, of course, not the only way to organize a project: if you want to organize your files in a different way, simply change the relevant settings that are listing specific files and folders.
 
+Contents:
+- [Creating the Visual Studio Project](#creating-the-visual-studio-project)
+- [Changing the Project Settings](#changing-the-project-settings)
+- [Changing the Default Files](#changing-the-default-files)
+
 ---
 
 ## Creating the Visual Studio Project
@@ -184,4 +189,4 @@ Visual Studio creates some files for us by default, and we need to edit some of 
 
 ---
 
-Check that your project compiles. If it does, you're ready to move on to working with the DGL.
+Check that your project compiles. If it does, you're ready to move on to [working with the DGL](DGL-Basics).
