@@ -1,0 +1,1 @@
+*Documentation text is copyright © 2022 DigiPen, all rights reserved.*
