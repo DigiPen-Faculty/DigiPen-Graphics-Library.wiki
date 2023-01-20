@@ -30,7 +30,7 @@ We use these row and column values to set the UV coordinates for the vertices.
 DGL_Mesh* CreateMesh(float width, float height, float columns, float rows)
 {
     float halfWidth = width / 2.0f;
-    float halfHeight = width / 2.0f;
+    float halfHeight = height / 2.0f;
 
     // Adjust the texture coordinates based on the animation frames
     float uWidth = 1.0f / columns;
