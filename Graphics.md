@@ -357,7 +357,7 @@ DGL_Graphics_FreeVertexShader(&shader);
 
 # DGL_Graphics_LoadPixelShader
 
-Loads a pixel shader with the provided name and path into memory. The shader must be in HLSL format. Unless using a custom vertex shader, the pixel shader should use the following input data:
+Loads a pixel shader with the provided name and path into memory. The shader must be in HLSL format and must have a main function named "main". Unless using a custom vertex shader, the pixel shader should use the following input data:
 
 ```
 struct vs_out {
@@ -401,7 +401,7 @@ DGL_Graphics_FreePixelShader(&shader);
 
 # DGL_Graphics_LoadVertexShader
 
-Loads a vertex shader with the provided name and path into memory. The shader must be in HLSL format. Vertex shaders will receive the following input data from DGL:
+Loads a vertex shader with the provided name and path into memory. The shader must be in HLSL format and must have a main function named "main". Vertex shaders will receive the following input data from DGL:
 
 ```
 struct vs_in {
