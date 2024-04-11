@@ -17,11 +17,11 @@ This page covers the basic things you need to do in order to display a colored m
 
 ## Windows Callback Function
 
-The Windows callback function (Visual Studio will name it `WndProc` when creating a new project) is used to respond to messages from Windows about all the things your program needs to know about. See the [Windows Messages](Windows-Messages) page for more information about this.
+The Windows callback function (Visual Studio will name it `WndProc` when creating a new project) is used to respond to messages from Windows about all the things your program needs to know about. 
 
 Some of the messages need to be handled by the DGL systems, so you need to add some code to the Windows callback in your program. The following code will pass the message on to the DGL, and return if the message was handled. If DGL doesn't handle the message, and you don't either, you should return from the function with `return DefWindowProc(hWnd, message, wParam, lParam)`.
 
-Add this code to your Windows callback function (probably called `WndProc`):
+Add this code to your Windows callback function (probably called `WndProc`), at the beginning of the function:
 
 ```c
 int result;
@@ -29,11 +29,24 @@ if (DGL_System_HandleWindowsMessage(message, wParam, lParam, &result))
     return result;
 ```
 
+Your full callback function should look like this:
+
+```c
+LRESULT CALLBACK WndProc(_In_ HWND hWnd, _In_ UINT message, _In_ WPARAM wParam, _In_ LPARAM lParam)
+{
+    int result;
+    if (DGL_System_HandleWindowsMessage(message, wParam, lParam, &result))
+        return result;
+
+    return DefWindowProc(hWnd, message, wParam, lParam);
+}
+```
+
 ---
 
 ## Initializing DGL
 
-The first thing we need to do is set up the `DGL_SysInitInfo` struct used to pass data to DGL when it's initialized. You can use the following values as a starting point. See the [DGL_SysInitInfo](Types/#dgl_sysinitinfo) documentation for more explanation of each setting.
+The first thing we need to do in the main function is set up the `DGL_SysInitInfo` struct used to pass data to DGL when it's initialized. You can use the following values as a starting point. See the [DGL_SysInitInfo](Types/#dgl_sysinitinfo) documentation for more explanation of each setting.
 
 ```c
 DGL_SysInitInfo initInfo;
@@ -48,14 +61,49 @@ initInfo.mWindowWidth = 1024;                   // Change to your window width
 initInfo.mCreateConsole = FALSE;
 initInfo.pWindowsCallback = WndProc;
 initInfo.mWindowIcon = IDI_AWESOMEGAME;         // Change AWESOMEGAME to the name of your project
+                                                // Check Resource.h for the exact icon name
 ```
 
-Now that we have the struct set up we can initialize the DGL systems by calling [DGL_System_Init](System/#dgl_system_init). If the function returns NULL, something has gone wrong, and you should exit the program. You can check what the error was by calling [DGL_System_GetLastError](System/#dgl_system_getlasterror).
+Now that we have the struct set up we can initialize the DGL systems by calling [DGL_System_Init](System/#dgl_system_init). If the function returns NULL, something has gone wrong, and you should exit the program. 
 
 ```c
 HWND windowHandle = DGL_System_Init(&initInfo);
 if (windowHandle == NULL)
     return 1;
+```
+
+At this point, your main function should look like this:
+
+```c
+
+int WINAPI WinMain(_In_ HINSTANCE hInstance, 
+                    _In_opt_ HINSTANCE hPrevInstance, 
+                    _In_ LPSTR lpCmdLine, 
+                    _In_ int nCmdShow)
+{
+    // This prevents warnings about unused parameters
+    lpCmdLine;
+    hPrevInstance;
+
+    DGL_SysInitInfo initInfo;
+    initInfo.mAppInstance = hInstance;
+    initInfo.mClassStyle = CS_HREDRAW | CS_VREDRAW;
+    initInfo.mMaxFrameRate = 60;
+    initInfo.mShow = nCmdShow;
+    initInfo.mWindowStyle = WS_OVERLAPPEDWINDOW;
+    initInfo.mWindowTitle = "Game Window";          // Change to your window title
+    initInfo.mWindowHeight = 768;                   // Change to your window height
+    initInfo.mWindowWidth = 1024;                   // Change to your window width
+    initInfo.mCreateConsole = FALSE;
+    initInfo.pWindowsCallback = WndProc;
+    initInfo.mWindowIcon = IDI_AWESOMEGAME;         // Change AWESOMEGAME to the name of your project
+
+    HWND windowHandle = DGL_System_Init(&initInfo);
+    if (windowHandle == NULL)
+        return 1;
+
+    return 0;
+}
 ```
 
 ---
@@ -90,13 +138,15 @@ while (running)
 }
 ```
 
-You will of course have additional code to update your game engine's systems.
+This code should be placed after initializing DGL and checking the window handle. Eventually, of course, you will have additional code to update your game engine's systems.
 
 ---
 
 ## Shutting Down
 
 Once the game has finished you need to shut down the DGL systems. In addition, you must make sure that you release any meshes and textures that you have created. This should happen before calling [DGL_System_Exit](System/#dgl_system_exit).
+
+The following code should be placed at the very end of the main function.
 
 ```c
 DGL_System_Exit();
@@ -108,7 +158,7 @@ return 0;
 
 ## Settings
 
-If you want to display textures with transparency, you will need to set the [blend mode](Types/#dgl_blendmode) to `DGL_BM_BLEND`. Usually you would only need to do this once, unless you want to use different modes for different objects.
+If you want to display textures with transparency, you will need to set the [blend mode](Types/#dgl_blendmode) to `DGL_BM_BLEND`. Usually you would only need to do this once, unless you want to use different modes for different objects, so you can put the following code between initializing DGL and starting the update loop.
 
 ```c
 DGL_Graphics_SetBlendMode(DGL_BM_BLEND);
@@ -117,7 +167,8 @@ DGL_Graphics_SetBlendMode(DGL_BM_BLEND);
 You may also want to set the background color using [DGL_Graphics_SetBackgroundColor](Graphics/#dgl_graphics_setbackgroundcolor) if you want it to be a color other than black. Again, this is usually done once when initializing the program.
 
 ```c
-DGL_Graphics_SetBackgroundColor(&(DGL_Color){ 0.05f, 0.1f, 0.08f, 1.0f });
+DGL_Color bgcolor = { 0.1f, 0.1f, 0.1f, 1.0f };
+DGL_Graphics_SetBackgroundColor(&bgcolor);
 ```
 
 ---
@@ -130,7 +181,7 @@ To create a mesh, you first call [DGL_Graphics_StartMesh](Graphics/#dgl_graphics
 
 > For every mesh that you create, make sure that you call [DGL_Graphics_FreeMesh](Graphics/#dgl_graphics_freemesh) at some point before your program closes.
 
-The following code shows how to create a square mesh (made up of two triangles) at a specified width and height.
+The following code shows how to create a square mesh (made up of two triangles) at a specified width and height. You could put this code between initializing DGL and starting the update loop, or you could put it in a separate function and call that function before the update loop.
 
 ```c
 float width = 1.0f;
@@ -185,9 +236,17 @@ DGL_Graphics_AddVertex(&pos, &color, &uv);
 DGL_Mesh* mesh = DGL_Graphics_EndMesh();
 ```
 
+Now that we've created a mesh, we also need to make sure that we free it. Every mesh that gets created must also be freed. This should happen after the end of the update loop but before shutting down DGL.
+
+```c
+DGL_Graphics_FreeMesh(&mesh);
+```
+
 ---
 
 ## Drawing a Mesh Without a Texture
+
+The following code for drawing a mesh should all go inside the update loop, between [DGL_Graphics_StartDrawing](Graphics/#dgl_graphics_startdrawing) and [DGL_Graphics_FinishDrawing](Graphics/#dgl_graphics_finishdrawing).
 
 The DGL has two shader modes, one for displaying a mesh with no texture data, and one for displaying a mesh with a texture. To draw a mesh without a texture you need to call [DGL_Graphics_SetShaderMode](Graphics/#dgl_graphics_setshadermode) and pass in the `DGL_PSM_COLOR` [pixel shader mode](Types/#dgl_pixelshadermode) as the first parameter. The second parameter should be `DGL_VSM_DEFAULT` for the default [vertex shader mode](Types/#dgl_vertexshadermode).
 
@@ -200,8 +259,8 @@ Before drawing the mesh you must set the transform data (the object's position, 
 ```c
 // Display the mesh at the world coordinates (0, 0)
 DGL_Vec2 position = { 0.0f, 0.0f };
-// Scale the mesh to be 50px by 20px (assuming a 1x1 mesh)
-DGL_Vec2 scale = { 50.0f, 20.0f };
+// Scale the mesh to be 150px by 220px (assuming a 1x1 mesh)
+DGL_Vec2 scale = { 150.0f, 220.0f };
 
 // Set the transform data with the position and scale variables and no rotation
 DGL_Graphics_SetCB_TransformData(&position, &scale, 0.0f);
@@ -217,12 +276,18 @@ DGL_Graphics_DrawMesh(mesh, DGL_DM_TRIANGLELIST);
 
 ## Loading a Texture
 
-To load a texture, you call [DGL_Graphics_LoadTexture](Graphics/#dgl_graphics_loadtexture) and pass in the path to the file you want to load.
+To load a texture, you call [DGL_Graphics_LoadTexture](Graphics/#dgl_graphics_loadtexture) and pass in the path to the file you want to load. We only need to load the texture once so make sure you put this code before the start of the update loop.
 
 > For every texture that you load, make sure that you call [DGL_Graphics_FreeTexture](Graphics/#dgl_graphics_freetexture) at some point before your program closes.
 
 ```c
 DGL_Texture* ballTexture = DGL_Graphics_LoadTexture("./Assets/ball.png");
+```
+
+Like the mesh, we need to make sure to free this texture before DGL is shut down.
+
+```c
+DGL_Graphics_FreeTexture(&ballTexture);
 ```
 
 ---
@@ -244,7 +309,7 @@ DGL_Vec2 position = { 100.0f, -230.0f };
 DGL_Vec2 scale = { 80.0f, 80.0f };
 
 // Set the transform data with the position and scale variables and a rotation of 45 degrees
-DGL_Graphics_SetCB_TransformData(&position, &scale, PI / 4.0f);
+DGL_Graphics_SetCB_TransformData(&position, &scale, 3.14159f / 4.0f);
 ```
 
 Before drawing you need to tell DGL which texture to use by calling [DGL_Graphics_SetTexture](Graphics/#dgl_graphics_settexture) and passing in the pointer to the loaded texture.

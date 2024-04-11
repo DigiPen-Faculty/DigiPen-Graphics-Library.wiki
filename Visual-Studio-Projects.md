@@ -91,18 +91,6 @@ Now that we have our project, we need to change some settings.
 
     - When you look at the ***Library Directories*** setting in the properties window it should now say **`$(SolutionDir)DGL\lib\$(Platform);$(LibraryPath)`**. 
 
-### Compile as C
-
-3. Expand the ***C/C++*** list and click on the ***Advanced*** section. Change the ***Compile As*** option to **`Compile as C Code (/TC)`**. (If you were creating a C++ project you would skip this step.)
-
-    <img src="https://github.com/DigiPen-Faculty/DigiPen-Graphics-Library/blob/main/docs/images/new-project/Picture14b.png" height=300 alt="Screenshot" vspace=20>
-
-4. Click on the ***Apply*** button to save the settings so far. 
-
-5. In the ***Configuration*** drop-down, select **`Debug`**. Now we will be editing settings that only apply when building in Debug mode.
-
-    <img src="https://github.com/DigiPen-Faculty/DigiPen-Graphics-Library/blob/main/docs/images/new-project/Picture15.png" height=300 alt="Screenshot" vspace=20>
-
 ### Linker Input
 
 6. Expand the ***Linker*** list and click on the ***Input*** section. 
@@ -191,32 +179,30 @@ Visual Studio creates some files for us by default, and we need to edit some of 
 
 4. Open the **main.c** file. We will be deleting most of the text in the file. 
     - Keep the `WinMain` function, but remove all the code from it.
-    - Keep the `WndProc` function, but remove everything except the default case of the switch statement. 
+    - Keep the `WndProc` function, but remove everything except the return statement from the switch statement. 
     - Remove the existing include statements, and add includes for **`Resource.h`** and **`DGL.h`**.
     - Remove all other code from the file.
-    - You should end up with a file that looks like this:
+    - It's helpful to move the callback function up above main before we initialize DGL. If you do that, you should end up with a file that looks like this:
 
         ```c
         #include "Resource.h"
         #include "DGL.h"
+
+        LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
+        {
+            return DefWindowProc(hWnd, message, wParam, lParam);
+        }
 
         int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
                             _In_opt_ HINSTANCE hPrevInstance,
                             _In_ LPWSTR    lpCmdLine,
                             _In_ int       nCmdShow)
         {
-
-        }
-
-        LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
-        {
-            switch (message)
-            {
-
-            default:
-                return DefWindowProc(hWnd, message, wParam, lParam);
-            }
-            return 0;
+            // This prevents warnings about unused parameters
+            hInstance;
+            hPrevInstance;
+            lpCmdLine;
+            nCmdShow;
         }
         ```
 
